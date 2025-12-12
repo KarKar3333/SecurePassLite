@@ -1,0 +1,110 @@
+<Window x:Class="SecurePassLite.Views.AddEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Add Entry" 
+        Height="450" 
+        Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#2D2D30">
+
+    <Grid  Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock Text="🌐 Title:" 
+                      Foreground="#CCCCCC" 
+                      Margin="0,0,0,5"/>
+            <TextBox x:Name="TitleTextBox"
+                    Background="#1E1E1E" 
+                    Foreground="White" 
+                    BorderBrush="#3E3E42" 
+                    Height="35"
+                    Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Login -->
+        <StackPanel Grid.Row="1" Margin="0,0,0,15">
+            <TextBlock Text="👤 Login/Email:" 
+                      Foreground="#CCCCCC" 
+                      Margin="0,0,0,5"/>
+            <TextBox x:Name="UsernameTextBox"
+                    Background="#1E1E1E" 
+                    Foreground="White" 
+                    BorderBrush="#3E3E42" 
+                    Height="35"
+                    Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Password -->
+        <StackPanel Grid.Row="2" Margin="0,0,0,15">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <TextBlock Text="🔒 Password:" 
+                          Foreground="#CCCCCC"/>
+                <Button x:Name="GenerateButton"
+                        Content="🎲 Generate" 
+                        Background="#CA5100" 
+                        Foreground="White" 
+                        Margin="10,0,0,0"
+                        Padding="10,5"
+                        Cursor="Hand"
+                        Click="GenerateButton_Click"/>
+            </StackPanel>
+            <TextBox x:Name="PasswordTextBox"
+                    Background="#1E1E1E" 
+                    Foreground="White" 
+                    BorderBrush="#3E3E42" 
+                    Height="35"
+                    Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Category -->
+        <StackPanel Grid.Row="3" Margin="0,0,0,15">
+            <TextBlock Text="📁 Category:" 
+                      Foreground="#CCCCCC" 
+                      Margin="0,0,0,5"/>
+            <ComboBox x:Name="CategoryComboBox"
+                     Background="#1E1E1E" 
+                     Foreground="#3E3E42" 
+                     BorderBrush="#3E3E42" 
+                     Height="35"
+                     Padding="10,5"/>
+        </StackPanel>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="SaveButton"
+                    Content="✅ Save" 
+                    Background="#107C10" 
+                    Foreground="White" 
+                    Width="120" 
+                    Height="40"
+                    Margin="0,0,10,0"
+                    Padding="15,5"
+                    Cursor="Hand"
+                    Click="SaveButton_Click"/>
+
+            <Button x:Name="CancelButton"
+                    Content="❌ Cancel" 
+                    Background="#3E3E42" 
+                    Foreground="White" 
+                    Width="120" 
+                    Height="40"
+                    Padding="15,5"
+                    Cursor="Hand"
+                    Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

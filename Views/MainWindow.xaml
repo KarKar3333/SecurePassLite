@@ -1,0 +1,243 @@
+﻿<Window x:Class="SecurePassLite.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="SecurePassLite" 
+        Height="600" 
+        Width="900"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Background="#2D2D30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Search panel -->
+        <Border Grid.Row="0" Background="#252526" Padding="10" BorderBrush="#3E3E42" BorderThickness="0,0,0,1">
+            <StackPanel>
+                <TextBlock Text="Quick Search:" 
+                          Foreground="#CCCCCC" 
+                          Margin="0,0,0,5"/>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBox x:Name="SearchTextBox" 
+                            Width="300" 
+                            Background="#1E1E1E" 
+                            Foreground="White" 
+                            BorderBrush="#3E3E42"
+                            Padding="10,5"
+                            VerticalContentAlignment="Center"
+                            TextChanged="SearchTextBox_TextChanged"/>
+
+                    <Button x:Name="SearchButton"
+                            Background="#007ACC" 
+                            Foreground="White" 
+                            Margin="10,0,0,0"
+                            Padding="15,5"
+                            Cursor="Hand"
+                            ToolTip="Search"
+                            Click="SearchButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Search"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button x:Name="ClearFiltersButton"
+                            Background="#3E3E42" 
+                            Foreground="White" 
+                            Margin="10,0,0,0"
+                            Padding="15,5"
+                            Cursor="Hand"
+                            ToolTip="Clear filters"
+                            Click="ClearFiltersButton_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="Clear"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Categories and buttons panel -->
+        <Border Grid.Row="1" Background="#252526" Padding="10">
+            <StackPanel>
+                <!-- Categories -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Category:" 
+                              Foreground="#CCCCCC" 
+                              VerticalAlignment="Center"
+                              Margin="0,0,10,0"/>
+
+                    <ComboBox x:Name="CategoryComboBox" 
+                             Width="150" 
+                             Background="#1E1E1E" 
+                             Foreground="#3E3E42"
+                             BorderBrush="#3E3E42" 
+                             Padding="5"
+                             SelectionChanged="CategoryComboBox_SelectionChanged"/>
+                </StackPanel>
+
+                <!-- Action buttons -->
+                <WrapPanel>
+                    <Button x:Name="AddButton"
+                            Content="Add" 
+                            Background="#107C10" 
+                            Foreground="White" 
+                            Margin="0,0,10,10"
+                            Padding="15,8"
+                            Cursor="Hand"
+                            ToolTip="Add new entry"
+                            Click="AddButton_Click"/>
+
+                    <Button x:Name="EditButton"
+                            Content="Edit" 
+                            Background="#007ACC" 
+                            Foreground="White" 
+                            Margin="0,0,10,10"
+                            Padding="15,8"
+                            Cursor="Hand"
+                            ToolTip="Edit selected entry"
+                            Click="EditButton_Click"/>
+
+                    <Button x:Name="DeleteButton"
+                            Content="Delete" 
+                            Background="#D13438" 
+                            Foreground="White" 
+                            Margin="0,0,10,10"
+                            Padding="15,8"
+                            Cursor="Hand"
+                            ToolTip="Delete selected entry"
+                            Click="DeleteButton_Click"/>
+
+                    <Button x:Name="CopyPasswordButton"
+                            Content="Copy Password" 
+                            Background="#8661C5" 
+                            Foreground="White" 
+                            Margin="0,0,10,10"
+                            Padding="15,8"
+                            Cursor="Hand"
+                            ToolTip="Copy password to clipboard"
+                            Click="CopyPasswordButton_Click"/>
+
+                    <Button x:Name="ShowHideButton"
+                            Background="#CA5100" 
+                            Foreground="White" 
+                            Content="Show Password"
+                            Margin="0,0,10,10"
+                            Padding="15,8"
+                            Cursor="Hand"
+                            ToolTip="Show/hide passwords"
+                            Click="ShowHideButton_Click"/>
+
+                    <Button x:Name="GeneratorButton"
+                            Content="Generator" 
+                            Background="#0099BC" 
+                            Foreground="White" 
+                            Margin="0,0,10,10"
+                            Padding="15,8"
+                            Cursor="Hand"
+                            ToolTip="Open password generator"
+                            Click="GeneratorButton_Click"/>
+
+                    <Button x:Name="ExportButton"
+                            Content="📤 Export CSV" 
+                            Background="#009688" 
+                            Foreground="White" 
+                            Margin="0,0,10,10"
+                            Padding="15,8"
+                            Cursor="Hand"
+                            ToolTip="Export data to CSV file"
+                            Click="ExportButton_Click"/>
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- DataGrid для отображения записей -->
+        <DataGrid x:Name="PasswordsDataGrid"
+         Grid.Row="2" 
+         Margin="10"
+         AutoGenerateColumns="False"
+         Background="#1E1E1E"
+         Foreground="White"
+         BorderBrush="#3E3E42"
+         RowBackground="#252526"
+         AlternatingRowBackground="#2D2D30"
+         HeadersVisibility="Column"
+         IsReadOnly="True"
+         SelectionMode="Single"
+         SelectionUnit="FullRow"
+         SelectionChanged="PasswordsDataGrid_SelectionChanged"
+         Loaded="PasswordsDataGrid_Loaded">
+
+            <DataGrid.Resources>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="BorderBrush" Value="#3E3E42"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="Background" Value="Transparent"/>
+                </Style>
+
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#2D2D30"/>
+                    <Setter Property="Foreground" Value="#CCCCCC"/>
+                    <Setter Property="BorderBrush" Value="#3E3E42"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                    <Setter Property="Height" Value="30"/>
+                </Style>
+
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Background" Value="#252526"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#007ACC"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsSelected" Value="True"/>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter Property="Background" Value="#005A9E"/>
+                        </MultiTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#2D2D30"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Title" 
+                                   Binding="{Binding Title}" 
+                                   Width="200"/>
+
+                <DataGridTextColumn Header="Login" 
+                                   Binding="{Binding Username}" 
+                                   Width="200"/>
+
+                <DataGridTextColumn Header="Password" 
+                                   Width="200">
+                    <DataGridTextColumn.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="TextBlock.TextAlignment" Value="Left"/>
+                            <Setter Property="Padding" Value="10,5"/>
+                        </Style>
+                    </DataGridTextColumn.CellStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Category" 
+                                   Binding="{Binding Category}" 
+                                   Width="150"/>
+
+                <DataGridTextColumn Header="Created Date" 
+                                   Binding="{Binding CreatedDate, StringFormat=dd.MM.yyyy}" 
+                                   Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        
+    </Grid>
+</Window>
